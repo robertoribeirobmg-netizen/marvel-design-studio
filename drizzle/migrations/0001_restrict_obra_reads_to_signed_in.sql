@@ -1,0 +1,11 @@
+DROP POLICY IF EXISTS "Todos podem ver etapas de obra" ON public.etapas_obra;
+CREATE POLICY "Usuarios autenticados podem ver etapas de obra" ON public.etapas_obra FOR SELECT TO authenticated USING ((select auth.uid()) IS NOT NULL);
+DROP POLICY IF EXISTS "Todos podem ver fotos" ON public.obra_fotos;
+CREATE POLICY "Usuarios autenticados podem ver fotos" ON public.obra_fotos FOR SELECT TO authenticated USING ((select auth.uid()) IS NOT NULL);
+DROP POLICY IF EXISTS "Todos podem ver histórico" ON public.etapas_obra_historico;
+CREATE POLICY "Usuarios autenticados podem ver historico" ON public.etapas_obra_historico FOR SELECT TO authenticated USING ((select auth.uid()) IS NOT NULL);
+DROP POLICY IF EXISTS "Todos podem ver arquivos de etapas" ON public.etapas_obra_arquivos;
+CREATE POLICY "Usuarios autenticados podem ver arquivos de etapas" ON public.etapas_obra_arquivos FOR SELECT TO authenticated USING ((select auth.uid()) IS NOT NULL);
+DROP POLICY IF EXISTS "Todos podem ver o progresso geral" ON public.progresso_geral_obra;
+CREATE POLICY "Usuarios autenticados podem ver o progresso geral" ON public.progresso_geral_obra FOR SELECT TO authenticated USING ((select auth.uid()) IS NOT NULL);
+REVOKE SELECT ON public.etapas_obra, public.obra_fotos, public.etapas_obra_historico, public.etapas_obra_arquivos, public.progresso_geral_obra FROM anon;

@@ -8,6 +8,13 @@
       "when": 1792700080263,
       "tag": "0000_fix_profile_tampering_service_role",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795729176909,
+      "tag": "0001_restrict_obra_reads_to_signed_in",
+      "breakpoints": true
     }
   ]
 }
